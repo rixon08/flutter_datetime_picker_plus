@@ -511,9 +511,10 @@ class _DatePickerState extends State<_DatePickerComponent> {
                 style: theme.doneStyle,
               ),
               onPressed: () {
-                Navigator.pop(context, widget.pickerModel.finalTime());
-                if (widget.route.onConfirm != null) {
-                  widget.route.onConfirm!(widget.pickerModel.finalTime()!);
+                final date = widget.pickerModel.finalTime();
+                Navigator.pop(context, date);
+                if (widget.route.onConfirm != null && date != null) {
+                  widget.route.onConfirm!(date);
                 }
               },
             ),
